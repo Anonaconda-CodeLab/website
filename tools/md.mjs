@@ -25,6 +25,7 @@ export function md(text) {
     else if (sub && list) list.items[list.items.length - 1].sub.push(sub[1]);
     else if (cont && list) { const it = list.items[list.items.length - 1]; if (it.sub.length && /^ {4,}\S/.test(line)) it.sub[it.sub.length - 1] += ' ' + line.trim(); else it.text += ' ' + line.trim(); }
     else if (!line.trim()) { flushP(); flushL(); }
+    else if (list && !para.length) { const it = list.items[list.items.length - 1]; it.text += ' ' + line.trim(); } // lazy continuation of a list item
     else { flushL(); para.push(line.trim()); }
   }
   flushP(); flushL(); flushQ(); flushT(); return out.join('\n');

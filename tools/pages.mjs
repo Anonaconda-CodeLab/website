@@ -281,7 +281,7 @@ const RX = {
     ['Find words', 'Names and addresses can’t be recognised as such, so type them once and Redact finds them in every picture, even when a letter is misread.'],
     ['Covers for real', 'The covers replace the pixels underneath, and a new picture is made only from what you see. Nothing can be lifted off afterwards.'],
     ['Checked before you save', 'The new picture is checked pixel by pixel under every cover, read again for anything new, and checked for hidden data, before Save appears.'],
-    ['No hidden details', 'No location, phone model or dates go with the picture: it passes through the same cleaner as Unmarked.'],
+    ['No hidden details', 'No location, phone model or dates go with the picture: it passes through the same cleaner as Unmarked. Nothing to cover? The original picture is kept byte for byte and only the hidden data is removed.'],
     ['Many pictures at once', 'Up to 20 photos or screenshots at a time. In the Android app, share them to Redact straight from your gallery.'],
     ['Private by design', 'No account, no server, no analytics. The detectors run on your device; the web app blocks every network connection and the Android app has no internet permission.']
   ],
@@ -409,6 +409,8 @@ const SP = {
     ['Morning HRV reading', '1 to 5 minutes, lying, sitting or standing, from the strap’s beat-to-beat intervals. You get lnRMSSD, RMSSD, resting heart rate, breathing rate and a 0–100 score, with glitches and skipped beats left out.'],
     ['Compared with you, not with others', 'After 7 mornings, your 7-day average is compared with your own 60-day usual range: lower than usual, in your usual range or higher than usual, explained in plain words. HRV varies too much between healthy people for population grades to mean much.'],
     ['Standing test', 'An optional orthostatic test after the morning reading: your heart-rate jump on standing, where it settles, and the 30:15 ratio, tracked over time.'],
+    ['Your nervous system', 'Once your baseline is ready, each clean morning reading shows both sides of your nervous system, rest-and-recover and fight-or-flight, compared with your own usual.'],
+    ['Control pause', 'An optional short, gentle breath hold from the Buteyko method, off unless you switch it on: after the morning reading, any time from the home screen, or before and after a breathing session. Only morning results count towards your usual value; Trends charts them beside your HRV and resting heart rate.'],
     ['Breathing guide', 'A calm, glowing pacer from 3 to 7 breaths a minute in half steps, box breathing, 4-7-8 or your own timings, with soft chimes. With the strap on, watch your heart rate rise and fall with each breath.'],
     ['Resonance pace test', 'Guides you through five paces for two minutes each and finds the pace at which your heart rate swings most with your breath.'],
     ['Open sessions', 'Meditate with no guide at all while your heart rate and HRV are tracked quietly, with a start-versus-end summary.'],
