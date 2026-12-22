@@ -87,6 +87,8 @@ h1{font-size:clamp(40px,10.5vw,86px);line-height:.92;font-stretch:75%;font-weigh
 .tool{margin:48px 0 0;padding:22px 24px 24px;border:1px solid var(--rule);border-radius:16px;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
 .tool::before,.tool::after{display:none}
 .tool .kicker{display:block;font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.soon-app .kicker{color:var(--new)}
+.soon-app + .apps{margin-top:48px}
 .tool .kao-note{margin-top:12px;font-size:15px;color:var(--muted)}
 .tool .kao-note a{color:inherit;font-weight:600}
 .tool + .apps{margin-top:48px}
@@ -173,6 +175,13 @@ footer .thanks a{font-weight:500;text-underline-offset:3px}
         <a class="open" href="https://install.anonacondacodelab.com">Open the Installer</a>
         <a href="https://github.com/Anonaconda-CodeLab/installer">Source code</a>
       </div>
+  </section>
+  <section class="app tool soon-app" aria-label="Coming soon">
+      <span class="kicker">Coming soon</span>
+      <h2>Renew</h2>
+      <p>One private place for the documents you mustn't let expire: passport, visa, driving licence, insurance and other renewals. Take a photo, Renew suggests the expiry date for you to confirm, and your phone reminds you well ahead.</p>
+      <p>Built to keep them safe: add a passphrase and your photos, document numbers and notes are encrypted on your phone (AES-256), and so are your backups. The Android app also blocks screenshots and hides itself in the recent-apps view.</p>
+      <p class="needs">For Android and any modern browser. No account, no internet access: nothing leaves your device.</p>
   </section>
     <ol class="apps" reversed aria-label="Apps, newest first">
       <li class="app">
@@ -273,9 +282,7 @@ footer .thanks a{font-weight:500;text-underline-offset:3px}
           <a href="https://github.com/Anonaconda-CodeLab/lead-one-ecg">Source code</a>
         </div>
       </li>
-      <li class="app next">
-        <p><span class="lbl">Coming soon:</span> <b>Renew</b>. One private place for the papers you mustn't let run out: passport, visa, driving licence, insurance and other renewals. Take a photo, Renew suggests the expiry date for you to confirm, and your phone reminds you well ahead. Lock the photos with a passphrase if you like. No account, no internet access: nothing leaves your device.</p>
-      </li>
+      <li class="app next" aria-hidden="true"></li>
     </ol>
     <section class="tool ideas" aria-labelledby="ideas">
       <span class="kicker">Feedback welcome</span>
