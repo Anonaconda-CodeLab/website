@@ -1,4 +1,6 @@
 # Skip the deploy (it costs credits) when only the page generator, notes or this file changed.
 # Other settings stay as set on Netlify.
 [build]
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)tools' ':(exclude)README.md' ':(exclude)netlify.toml'"
+# Skip only when the last built commit is known and differs from this one: with no cache Netlify sets both refs to the
+# same commit, which looked like "no change" and cancelled a real deploy on 22 Dec 2026. Any error means build.
+  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git cat-file -e \"$CACHED_COMMIT_REF^{commit}\" 2>/dev/null && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)tools' ':(exclude)README.md' ':(exclude)netlify.toml' || exit 1"
