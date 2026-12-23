@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anonaconda Code Lab: free, private apps</title>
-<meta name="description" content="Small, free, open-source apps that keep your data on your device: Lead One ECG for the Polar H10, Still Point for the Polar H10 and other chest straps, and the Rounds interval timer.">
+<meta name="description" content="Small, free, open-source apps that keep your data on your device: Renew for document expiry dates, Remark, Redact, Flatbed and Unmarked for photos and PDFs, and Lead One ECG, Still Point and Rounds for health and fitness.">
 <link rel="canonical" href="https://anonacondacodelab.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anonaconda Code Lab">
@@ -131,6 +131,35 @@ footer .thanks a{font-weight:500;text-underline-offset:3px}
 .crypto .coin div .addr:only-of-type{max-width:36em}
 .crypto .check{font-size:13.5px}
 
+
+/* compact tiles in two groups (redesign, approved by the owner 22 Dec 2026) */
+.wrap{max-width:1040px}
+.inst{display:flex;align-items:center;gap:16px;margin:40px 0 0;padding:16px 20px;border:1px solid var(--rule);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));font-size:16px}
+.inst img{width:40px;height:40px;flex:none;border-radius:22%;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent)}
+.inst div{flex:1}
+.inst .open,.tile .open{display:inline-block;padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;white-space:nowrap}
+.group{margin:44px 0 0}
+.group h2{font-size:clamp(24px,4vw,32px);font-stretch:85%;font-weight:600;margin:0 0 4px}
+.gnote{margin:0 0 4px;color:var(--muted);font-size:15px}
+.tiles{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
+.tile{position:relative;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--rule);border-radius:14px;background:color-mix(in srgb,var(--ink) 3%,var(--paper))}
+.tile h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:22px;font-stretch:85%;font-weight:600}
+.tile h3 img{width:34px;height:34px;flex:none}
+.tile h3 a{text-decoration:none}
+.tile h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.tile p{margin:0 0 14px;font-size:15.5px;line-height:1.45;flex:1}
+.tile .acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;row-gap:6px}
+.tile .open{padding:6px 16px;font-size:15px}
+.badge{position:absolute;top:-10px;right:14px;padding:2px 10px;border-radius:999px;background:var(--new);color:var(--new-ink);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:560px){.inst{flex-wrap:wrap}.inst .open{margin-left:56px}}
+.tile details{flex-basis:100%;order:3}
+.tile summary{display:inline-block;cursor:pointer;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.tile summary::-webkit-details-marker{display:none}
+.tile summary::after{content:" \25BE"}
+.tile details[open] summary::after{content:" \25B4"}
+.tile details p{margin:10px 0 0;font-size:15px}
+.tile details .needs{color:var(--muted);font-size:14px}
+.tile .det-links{font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -164,126 +193,99 @@ footer .thanks a{font-weight:500;text-underline-offset:3px}
 <div class="wrap">
 
   <main>
-    <!-- To add an app: copy one <li class="app"> block, newest at the top. -->
-  <section class="app tool" aria-label="Installer">
-      <span class="kicker">Install our Android apps</span>
-      <h2><img src="icons/installer.svg" alt="" class="ring"><a href="https://install.anonacondacodelab.com" class="h2link">Installer</a></h2>
-      <p>Install Android apps from your computer with a USB cable, straight from your browser. It checks that each of our apps is exactly the official build, signed with our key, before it installs it, and it can install apps from other publishers you trust too.</p>
-      <p class="needs">Works in Chrome or Edge on a computer, or in Chrome on another Android phone. Nothing to install and nothing uploaded: the file goes straight from your device to the phone.</p>
-      <p class="soon kao-note">When phones start refusing apps from developers who haven’t registered with Google, installing from a computer still works. <a href="https://keepandroidopen.org">Learn more about Keep Android Open</a>.</p>
-      <div class="links">
-        <a class="open" href="https://install.anonacondacodelab.com">Open the Installer</a>
-        <a href="https://github.com/Anonaconda-CodeLab/installer">Source code</a>
-      </div>
+    <!-- To add an app: copy one <li class="tile"> block into its group, newest first. -->
+  <section class="inst" aria-label="Installer">
+      <img src="icons/installer.svg" alt="">
+      <div><b>Install our Android apps</b> from a computer with a USB cable, checked against our signing key first. Still works when Google starts blocking unregistered developers.</div>
+      <a class="open" href="https://install.anonacondacodelab.com">Open the Installer</a>
   </section>
-  <section class="app tool soon-app" aria-label="Coming soon">
-      <span class="kicker">Coming soon</span>
-      <h2>Renew</h2>
-      <p>One private place for the documents you mustn't let expire: passport, visa, driving licence, insurance and other renewals. Take a photo, Renew suggests the expiry date for you to confirm, and your phone reminds you well ahead.</p>
-      <p>Built to keep them safe: add a passphrase and your photos, document numbers and notes are encrypted on your phone (AES-256), and so are your backups. The Android app also blocks screenshots and hides itself in the recent-apps view.</p>
-      <p class="needs">For Android and any modern browser. No account, no internet access: nothing leaves your device.</p>
+
+  <section class="group" aria-labelledby="g-priv">
+      <h2 id="g-priv">Privacy and everyday tools</h2>
+      <ul class="tiles">
+        <li class="tile"><span class="badge">New</span>
+          
+          <h3><img src="icons/renew.svg" alt=""><a href="/renew/">Renew</a></h3>
+          <p>Keep your passport, visa, licence and insurance dates in one private place, read from a photo, with reminders well before they expire.</p>
+          <div class="acts"><a class="open" href="/renew/#install">Get the Android app</a><details><summary>Read more</summary>
+            <p>One private place for the documents you mustn't let expire: passport, visa, driving licence, insurance and other renewals. Take a photo, Renew suggests the expiry date for you to confirm, and your phone reminds you well ahead.</p>
+            <p>Built to keep them safe: add a passphrase and your photos, document numbers and notes are encrypted on your phone (AES-256), and so are your backups. Unlock with your fingerprint if you like. Renew also blocks screenshots and hides itself in the recent-apps view.</p>
+            <p class="needs">An Android app. No account, no internet access: nothing leaves your phone.</p>
+            <p class="det-links"><a href="/renew/">Full page and screenshots</a> · <a href="/renew/#install">Install and check it</a> · <a href="/renew/manual/">Manual</a></p>
+          </details></div>
+        </li>
+        <li class="tile">
+          <h3><img src="icons/remark.svg" alt=""><a href="/remark/">Remark</a></h3>
+          <p>Add notes, arrows, circles and numbers to a photo or screenshot, then share a clean copy.</p>
+          <div class="acts"><a class="open" href="https://remark.anonacondacodelab.com">Open</a><details><summary>Read more</summary>
+            <p>Add a name or a note to a receipt or screenshot in seconds, with text that stays readable on any background. Point things out with callouts, arrows, circles, boxes and numbered markers, highlight or draw freehand, and cover a stray detail. Remark saves a fresh copy with the location and phone details removed.</p>
+            <p class="needs">Works in any modern browser on a phone, tablet or computer. Works offline: nothing leaves your device.</p>
+            <p class="det-links"><a href="/remark/">Full page and screenshots</a> · <a href="https://remark.anonacondacodelab.com/android.html">Android app</a> · <a href="/remark/manual/">Manual</a></p>
+          </details></div>
+        </li>
+        <li class="tile">
+          <h3><img src="icons/redact.svg" alt=""><a href="/redact/">Redact</a></h3>
+          <p>Cover faces, card numbers, addresses and names in photos and screenshots, for real, before you share them.</p>
+          <div class="acts"><a class="open" href="https://redact.anonacondacodelab.com">Open</a><details><summary>Read more</summary>
+            <p>Cover what people can see in your photos and screenshots before you share them: faces, card and phone numbers, email addresses, QR codes and other text. You check what Redact found, and the covers replace the pixels themselves, so they can’t be lifted off.</p>
+            <p class="needs">Works in any modern browser on a phone, tablet or computer. Nothing is uploaded: even finding faces and reading text happens on your device.</p>
+            <p class="det-links"><a href="/redact/">Full page and screenshots</a> · <a href="https://redact.anonacondacodelab.com/android.html">Android app</a> · <a href="/redact/manual/">Manual</a></p>
+          </details></div>
+        </li>
+        <li class="tile">
+          <h3><img src="icons/flatbed.svg" alt=""><a href="/flatbed/">Flatbed</a></h3>
+          <p>Scan documents into clean, searchable PDFs, read on your phone, with an optional password.</p>
+          <div class="acts"><a class="open" href="https://flatbed.anonacondacodelab.com">Open</a><details><summary>Read more</summary>
+            <p>Scan documents with your phone. Photograph a letter, form, receipt or ID, and Flatbed finds the page, flattens and straightens it, cleans up shadows, reads the text and makes a PDF you can search and copy from, with no hidden details about you or your phone.</p>
+            <p class="needs">Works in any modern browser on a phone, tablet or computer. The text is read on your device, in English, French, Spanish, German or Thai, and your pages never leave it.</p>
+            <p class="det-links"><a href="/flatbed/">Full page and screenshots</a> · <a href="https://flatbed.anonacondacodelab.com/android.html">Android app</a> · <a href="/flatbed/manual/">Manual</a></p>
+          </details></div>
+        </li>
+        <li class="tile">
+          <h3><img src="icons/unmarked.svg" alt=""><a href="/unmarked/">Unmarked</a></h3>
+          <p>See and remove the hidden data in photos and PDFs: location, names, phone model, dates.</p>
+          <div class="acts"><a class="open" href="https://unmarked.anonacondacodelab.com">Open</a><details><summary>Read more</summary>
+            <p>Photos and documents carry details you can’t see: where a photo was taken, which phone took it, who wrote a document and what was deleted from it. Unmarked shows you what’s there and makes a clean copy without it, for photos and PDFs, many at once.</p>
+            <p class="needs">Works in any modern browser on a phone, tablet or computer. Photos are cleaned without any loss of quality, and your files never leave your device.</p>
+            <p class="det-links"><a href="/unmarked/">Full page and screenshots</a> · <a href="https://unmarked.anonacondacodelab.com/android.html">Android app</a> · <a href="/unmarked/manual/">Manual</a></p>
+          </details></div>
+        </li>
+      </ul>
   </section>
-    <ol class="apps" reversed aria-label="Apps, newest first">
-      <li class="app">
-        <time datetime="2026-11">Released November 2026</time>
-        <h2><img src="icons/remark.svg" alt=""><a href="/remark/" class="h2link">Remark</a></h2>
-        <p>Add a name or a note to a receipt or screenshot in seconds, with text that stays readable on any background. Point things out with callouts, arrows, circles, boxes and numbered markers, highlight or draw freehand, and cover a stray detail. Remark saves a fresh copy with the location and phone details removed.</p>
-        <p class="needs">Works in any modern browser on a phone, tablet or computer. Works offline: nothing leaves your device.</p>
-        <p class="soon new"><span>New</span>Also as an <a href="https://remark.anonacondacodelab.com/android.html">Android app</a>: share pictures to Remark from your gallery or a chat, and it has no internet access at all.</p>
-        <div class="links">
-          <a class="open" href="https://remark.anonacondacodelab.com">Open Remark</a>
-          <a href="https://remark.anonacondacodelab.com/android.html">Android app</a>
-          <a href="/remark/">More about Remark</a>
-          <a href="/remark/manual/">User manual</a>
-          <a href="https://github.com/Anonaconda-CodeLab/remark">Source code</a>
-        </div>
-      </li>
-      <li class="app">
-        <time datetime="2026-11">Released November 2026</time>
-        <h2><img src="icons/redact.svg" alt=""><a href="/redact/" class="h2link">Redact</a></h2>
-        <p>Cover what people can see in your photos and screenshots before you share them: faces, card and phone numbers, email addresses, QR codes and other text. You check what Redact found, and the covers replace the pixels themselves, so they can’t be lifted off.</p>
-        <p class="needs">Works in any modern browser on a phone, tablet or computer. Nothing is uploaded: even finding faces and reading text happens on your device.</p>
-        <p class="soon new"><span>New</span>Also as an <a href="https://redact.anonacondacodelab.com/android.html">Android app</a>: share pictures to Redact straight from your gallery, and it has no internet access at all.</p>
-        <div class="links">
-          <a class="open" href="https://redact.anonacondacodelab.com">Open Redact</a>
-          <a href="https://redact.anonacondacodelab.com/android.html">Android app</a>
-          <a href="/redact/">More about Redact</a>
-          <a href="/redact/manual/">User manual</a>
-          <a href="https://github.com/Anonaconda-CodeLab/redact">Source code</a>
-        </div>
-      </li>
-      <li class="app">
-        <time datetime="2026-10">Released October 2026</time>
-        <h2><img src="icons/flatbed.svg" alt=""><a href="/flatbed/" class="h2link">Flatbed</a></h2>
-        <p>Scan documents with your phone. Photograph a letter, form, receipt or ID, and Flatbed finds the page, flattens and straightens it, cleans up shadows, reads the text and makes a PDF you can search and copy from, with no hidden details about you or your phone.</p>
-        <p class="needs">Works in any modern browser on a phone, tablet or computer. The text is read on your device, in English, French, Spanish, German or Thai, and your pages never leave it.</p>
-        <p class="soon new"><span>New</span>Protect a PDF with a password (AES-256). Also as an <a href="https://flatbed.anonacondacodelab.com/android.html">Android app</a>, with no internet permission and no camera permission: it uses your phone’s own camera app.</p>
-        <div class="links">
-          <a class="open" href="https://flatbed.anonacondacodelab.com">Open Flatbed</a>
-          <a href="https://flatbed.anonacondacodelab.com/android.html">Android app</a>
-          <a href="/flatbed/">More about Flatbed</a>
-          <a href="/flatbed/manual/">User manual</a>
-          <a href="https://github.com/Anonaconda-CodeLab/flatbed">Source code</a>
-        </div>
-      </li>
-      <li class="app">
-        <time datetime="2026-10">Released October 2026</time>
-        <h2><img src="icons/unmarked.svg" alt=""><a href="/unmarked/" class="h2link">Unmarked</a></h2>
-        <p>Photos and documents carry details you can’t see: where a photo was taken, which phone took it, who wrote a document and what was deleted from it. Unmarked shows you what’s there and makes a clean copy without it, for photos and PDFs, many at once.</p>
-        <p class="needs">Works in any modern browser on a phone, tablet or computer. Photos are cleaned without any loss of quality, and your files never leave your device.</p>
-        <p class="soon new"><span>New</span>The <a href="https://unmarked.anonacondacodelab.com/android.html">Android app</a>: share photos and PDFs to Unmarked straight from your gallery, and it has no internet access at all.</p>
-        <div class="links">
-          <a class="open" href="https://unmarked.anonacondacodelab.com">Open Unmarked</a>
-          <a href="https://unmarked.anonacondacodelab.com/android.html">Android app</a>
-          <a href="/unmarked/">More about Unmarked</a>
-          <a href="/unmarked/manual/">User manual</a>
-          <a href="https://github.com/Anonaconda-CodeLab/unmarked">Source code</a>
-        </div>
-      </li>
-      <li class="app">
-        <time datetime="2026-10">Released October 2026</time>
-        <h2><img src="icons/rounds.svg" alt=""><a href="/rounds/" class="h2link">Rounds</a></h2>
-        <p>A loud, clear interval timer. Pick from 16 presets, from Tabata and EMOM to boxing rounds, sorted by goal or hardest first, or build your own. Three beeps count you into and out of every work round, with full-screen colour so you can read it from across the room.</p>
-        <p class="needs">Works in any modern browser, offline once added to your home screen. Optional live heart rate from any standard Bluetooth strap or watch, with Chrome or Chromium on Android or Bluefy on iPhone; readings are shown only, never saved or sent.</p>
-        <p class="soon new"><span>New</span>Heart-rate zones: set your max heart rate (or your age), connect a strap, and a ring around the timer shows your zone as you work, with your time in each zone at the end.</p>
-        <div class="links">
-          <a class="open" href="https://rounds.anonacondacodelab.com">Open Rounds</a>
-          <a href="https://rounds.anonacondacodelab.com/android.html">Android app</a>
-          <a href="/rounds/">More about Rounds</a>
-          <a href="/rounds/manual/">User manual</a>
-          <a href="https://github.com/Anonaconda-CodeLab/rounds">Source code</a>
-        </div>
-      </li>
-      <li class="app">
-        <time datetime="2026-10">Released October 2026</time>
-        <h2><img src="icons/still-point.svg" alt=""><a href="/still-point/" class="h2link">Still Point</a></h2>
-        <p>A calm morning check-in with a Polar H10: a two-minute heart rate variability reading compared with your own usual range, an optional standing test, and a soothing breathing guide from 3 to 7 breaths a minute that finds your resonance pace.</p>
-        <p class="needs">Needs a Polar H10 or any standard Bluetooth chest strap, and Google Chrome or Chromium on Android or the Android app; a simulated strap lets you try it without one. For wellness only; not a medical device.</p>
-        <p class="soon new"><span>New</span>The <a href="https://stillpoint.anonacondacodelab.com/android.html">Android app</a>: readings and breathing sessions keep going with the screen off, and it has no internet access at all.</p>
-        <div class="links">
-          <a class="open" href="https://stillpoint.anonacondacodelab.com">Open Still Point</a>
-          <a href="https://stillpoint.anonacondacodelab.com/android.html">Android app</a>
-          <a href="/still-point/">More about Still Point</a>
-          <a href="/still-point/manual/">User manual</a>
-          <a href="https://github.com/Anonaconda-CodeLab/still-point">Source code</a>
-        </div>
-      </li>
-      <li class="app">
-        <time datetime="2026-10">Released October 2026</time>
-        <h2><img src="icons/lead-one.svg" alt=""><a href="/lead-one/" class="h2link">Lead One ECG</a></h2>
-        <p>Record the ECG from a Polar H10 chest strap and get a clear, multi-page report you can save as a PDF: rhythm, heart rate variability, breathing, and recovery after training.</p>
-        <p class="needs">Needs a Polar H10. Runs in Chrome or Chromium on Android, Chrome or Edge on a computer, or Bluefy on iPhone and iPad. For wellness and education only; not a medical device.</p>
-        <p class="soon new"><span>New</span>The <a href="https://leadone.anonacondacodelab.com/android.html">Android app</a>: keeps recording with the screen off, and has no internet access at all.</p>
-        <div class="links">
-          <a class="open" href="https://leadone.anonacondacodelab.com">Open Lead One ECG</a>
-          <a href="https://leadone.anonacondacodelab.com/android.html">Android app</a>
-          <a href="/lead-one/">More about Lead One</a>
-          <a href="/lead-one/manual/">User manual</a>
-          <a href="https://github.com/Anonaconda-CodeLab/lead-one-ecg">Source code</a>
-        </div>
-      </li>
-      <li class="app next" aria-hidden="true"></li>
-    </ol>
+
+  <section class="group" aria-labelledby="g-health">
+      <h2 id="g-health">Health and fitness</h2>
+      <p class="gnote">With a Polar H10 or other chest strap. For wellness only, not medical devices.</p>
+      <ul class="tiles">
+        <li class="tile">
+          <h3><img src="icons/lead-one.svg" alt=""><a href="/lead-one/">Lead One ECG</a></h3>
+          <p>Turn a Polar H10 into an ECG recorder with a clear, printable report of your heart and HRV.</p>
+          <div class="acts"><a class="open" href="https://leadone.anonacondacodelab.com">Open</a><details><summary>Read more</summary>
+            <p>Record the ECG from a Polar H10 chest strap and get a clear, multi-page report you can save as a PDF: rhythm, heart rate variability, breathing, and recovery after training.</p>
+            <p class="needs">Needs a Polar H10. Runs in Chrome or Chromium on Android, Chrome or Edge on a computer, or Bluefy on iPhone and iPad. For wellness and education only; not a medical device.</p>
+            <p class="det-links"><a href="/lead-one/">Full page and screenshots</a> · <a href="https://leadone.anonacondacodelab.com/android.html">Android app</a> · <a href="/lead-one/manual/">Manual</a></p>
+          </details></div>
+        </li>
+        <li class="tile">
+          <h3><img src="icons/still-point.svg" alt=""><a href="/still-point/">Still Point</a></h3>
+          <p>A calm morning HRV reading and a breathing guide, compared with your own usual.</p>
+          <div class="acts"><a class="open" href="https://stillpoint.anonacondacodelab.com">Open</a><details><summary>Read more</summary>
+            <p>A calm morning check-in with a Polar H10: a two-minute heart rate variability reading compared with your own usual range, an optional standing test, and a soothing breathing guide from 3 to 7 breaths a minute that finds your resonance pace.</p>
+            <p class="needs">Needs a Polar H10 or any standard Bluetooth chest strap, and Google Chrome or Chromium on Android or the Android app; a simulated strap lets you try it without one. For wellness only; not a medical device.</p>
+            <p class="det-links"><a href="/still-point/">Full page and screenshots</a> · <a href="https://stillpoint.anonacondacodelab.com/android.html">Android app</a> · <a href="/still-point/manual/">Manual</a></p>
+          </details></div>
+        </li>
+        <li class="tile">
+          <h3><img src="icons/rounds.svg" alt=""><a href="/rounds/">Rounds</a></h3>
+          <p>A loud, clear interval timer with 16 presets and optional heart-rate zones.</p>
+          <div class="acts"><a class="open" href="https://rounds.anonacondacodelab.com">Open</a><details><summary>Read more</summary>
+            <p>A loud, clear interval timer. Pick from 16 presets, from Tabata and EMOM to boxing rounds, sorted by goal or hardest first, or build your own. Three beeps count you into and out of every work round, with full-screen colour so you can read it from across the room.</p>
+            <p class="needs">Works in any modern browser, offline once added to your home screen. Optional live heart rate from any standard Bluetooth strap or watch, with Chrome or Chromium on Android or Bluefy on iPhone; readings are shown only, never saved or sent.</p>
+            <p class="det-links"><a href="/rounds/">Full page and screenshots</a> · <a href="https://rounds.anonacondacodelab.com/android.html">Android app</a> · <a href="/rounds/manual/">Manual</a></p>
+          </details></div>
+        </li>
+      </ul>
+  </section>
     <section class="tool ideas" aria-labelledby="ideas">
       <span class="kicker">Feedback welcome</span>
       <h2 id="ideas">Found a bug, or missing a feature?</h2>

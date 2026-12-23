@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Renew user manual</title>
+<meta name="description" content="How to use Renew: adding a card, reading the date from a photo, the timeline, reminders, backups, the passphrase and fingerprint unlock.">
+<link rel="canonical" href="https://anonacondacodelab.com/renew/manual/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anonaconda Code Lab">
+<meta property="og:title" content="Renew user manual">
+<meta property="og:description" content="How to use Renew: adding a card, reading the date from a photo, the timeline, reminders, backups, the passphrase and fingerprint unlock.">
+<meta property="og:url" content="https://anonacondacodelab.com/renew/manual/">
+<meta property="og:image" content="https://anonacondacodelab.com/social/og-renew.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#22362B">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;
+  src:url(/fonts/InstrumentSans-latin-variable.woff2) format("woff2-variations")}
+:root{--paper:#ECEFE7; --new:#B31F39; --new-ink:#FFFFFF;--ink:#22362B;--line:#6E7F3A;--muted:#5E6B61;--rule:#CBD2C4;--head:#8FA048;--card:#F6F8F3;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#141A16; --new:#F07A8D; --new-ink:#141A16;--ink:#E3E8DE;--line:#A9B865;--muted:#94A096;--rule:#2C362F;--head:#B9C97A;--card:#1A221D}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--line);outline-offset:3px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.crumbs{display:flex;align-items:center;gap:10px;padding-top:28px;font-size:15px;color:var(--muted)}
+.crumbs a{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.crumbs img{width:30px;height:30px}
+header.hero{padding:40px 0 8px}
+.hero .icon{width:64px;height:64px;display:block}
+h1{font-size:clamp(44px,10vw,80px);line-height:.95;font-stretch:75%;font-weight:650;letter-spacing:-.01em;margin:18px 0 0;text-wrap:balance}
+.lede{font-size:clamp(19px,2.6vw,22px);line-height:1.45;max-width:32em;margin:18px 0 0}
+.needs{font-size:15px;color:var(--muted);max-width:40em;margin:10px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:20px}
+.open{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;padding:11px 20px;border-radius:999px}
+.open:hover{background:var(--line);color:#fff}
+.links a:not(.open){font-weight:500;text-underline-offset:3px}
+.soon{font-size:15px;margin-top:12px}
+.soon span{display:inline-block;font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;background:var(--line);color:var(--paper);padding:2px 9px;border-radius:999px;margin-right:9px;vertical-align:1px}
+.soon.new{margin-top:14px;padding:11px 14px;border-left:4px solid var(--new);border-radius:10px;background:color-mix(in srgb,var(--new) 9%,transparent);font-weight:550}
+.soon.new span{background:var(--new);color:var(--new-ink);font-size:13px;padding:3px 11px}
+.soon.new a{color:var(--new);font-weight:700}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:28px 2px 18px;margin:20px 0 0;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:none;width:210px;scroll-snap-align:start}
+.shots img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--rule);background:var(--card)}
+.shots.wide figure{width:280px}
+.shots figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.35}
+h2{font-size:30px;font-stretch:85%;font-weight:600;line-height:1.1;margin:44px 0 6px;text-wrap:balance}
+h3{font-size:18.5px;font-weight:600;margin:0}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 28px;margin-top:18px}
+.features p{margin:4px 0 0;font-size:16px}
+.needlist{margin:10px 0 0;padding-left:20px}
+.needlist li{margin:4px 0}
+.ph{font-size:17px;margin:18px 0 0}
+.inst code{font-size:.84em}
+.inst code.hash{font-size:13.5px;overflow-wrap:anywhere;word-break:break-all}
+details{border-top:1px solid var(--rule);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:17.5px}
+details p{margin:8px 0 0;max-width:40em}
+.note{font-size:15px;color:var(--muted);margin-top:26px;max-width:40em}
+.manual{max-width:42em}
+.manual h2{font-size:26px;margin-top:36px}
+.manual h3{margin-top:22px;font-size:18px}
+.manual ul,.manual ol{padding-left:22px}
+.manual li{margin:4px 0}
+.manual code{font-size:14px;background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
+.manual .callout{border:2px solid var(--head);border-radius:14px;padding:4px 18px;margin:18px 0;background:var(--card)}
+.manual hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+.manual table{border-collapse:collapse;margin:14px 0;font-size:16px;display:block;overflow-x:auto;max-width:100%}
+.manual th,.manual td{border-bottom:1px solid var(--rule);padding:6px 16px 6px 0;text-align:left;white-space:nowrap}
+.manual th{font-weight:600}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:26px 0 48px;font-size:15px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+footer nav a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+footer p{margin:6px 0;max-width:40em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="/"><img src="/favicon-192.png" alt="">Anonaconda Code Lab</a></div>
+  <header class="hero">
+    <img class="icon" src="/icons/renew.svg" alt="">
+    <h1>Renew user manual</h1>
+    <div class="links"><a class="open" href="/renew/#install">Get the Android app</a><a href="/renew/">About Renew</a></div>
+  </header>
+  <main><article class="manual">
+<div class="callout"><p>This manual grows with the app.</p></div>
+<h2>What Renew is for</h2>
+<p>Renew keeps the documents and dates you mustn't miss in one private place: your passport, visa or permit, driving licence, ID card, insurance, car tax, and card or domain renewals. Each one is a card with its dates, a note and optional photos, and Renew reminds you well before anything runs out.</p>
+<h2>Adding a card</h2>
+<ol><li>Tap <b>Add a document</b> and choose what it is: passport, visa, ID card, driving licence, work permit, insurance, vehicle, renewal, or something else.</li><li>Give the card a name (&quot;Passport&quot;, &quot;Car insurance&quot;) and say whose it is if you keep papers for your family. <b>Don't put numbers in a card's name</b>: names and dates can always be read on the device (so reminders work), while the number and note can be protected by a passphrase (see below).</li><li>Enter the expiry date in <b>Expires</b>, or tick <b>Never expires</b>. Or let Renew read it: tap <b>From a photo</b> beside the date and photograph the paper.</li><li>Tap <b>Save</b>.</li></ol>
+<h3>Reading the date from a photo</h3>
+<p>Lay the paper flat on a plain surface of a different colour from it (a dark one for a light card or white paper), fill most of the photo with it, and avoid shadows and glare. If the photo is upside down or sideways, Renew turns it round itself; you can also tap <b>Turn</b>. For a card (ID card, driving licence), <b>hold the phone sideways</b> so the card fills the photo: on a white table an upright photo leaves the card small and Renew may not find its edges. If it says it couldn't find the edges, tap <b>Adjust the page</b>. A passport is best photographed open at the photo page, with the two lines of letters and <code>&lt;</code> signs at the bottom in the picture. Renew finds the page, flattens it and reads the expiry date, all on your device; the first reading takes longest. It shows the page with the date it found marked. <b>Always check it against the paper</b>, then tap <b>Use this date</b>.</p>
+<ul><li>If a date could be read two ways (03/04/2027: 3 April or March 4), or the dates printed on the card don't agree, Renew asks which one is right instead of guessing.</li><li>If it finds nothing, it lists the other dates on the page, or tap <b>Type it myself</b>.</li><li>If the page was found wrongly, tap <b>Adjust the page</b> and drag the corners onto the paper's corners, or use the whole photo.</li></ul>
+<p>A photo added under <b>Photos</b> while the card has no date yet is read the same way. To read a photo again later, tap it on the card's form and choose <b>Read the date from this photo</b>. On the reading screen, <b>Turn ↻</b> turns a photo that was kept sideways.</p>
+<p>Every photo Renew keeps carries the words &quot;RENEW · NOT A VALID COPY&quot; in light diagonal rows, so that a copy that ever got out couldn't be passed off as your document. You can still read the card on screen. Photos can't be saved, shared or printed from Renew.</p>
+<p>Thai driving licences expire on the holder's birthday. Their expiry date is usually hard to read in a photo (a hologram runs over it), so if Renew can't read it, it works the date out from the birth and issue dates, or asks you which year is printed on the card. Tilt the card in the light to read the year under the hologram.</p>
+<p>You can add up to 12 photos to a card, for example both sides of an ID card. Photos are redrawn before they are kept, so they carry none of the camera's hidden data (where and when the photo was taken, the phone's model).</p>
+<h3>More</h3>
+<p>Under <b>More</b> on a card's form: the issue date; <b>Repeats</b>, for things renewed on a schedule such as a yearly road tax or a membership; the <b>reminder days</b> (by default 60, 30, 14, 7, 2 and 1 day before the expiry date, and for passports also 9 months before, because many countries want six months' validity left); the document's number; and a note, for example where the paper is kept or what the renewal needs.</p>
+<h2>90-day reports (Thailand)</h2>
+<p>Foreigners staying in Thailand on a long-stay visa have to report their address to immigration every 90 days. Choose <b>90-day report</b> and enter the date the next report is due. Renew reminds you 15 days before (when you can first report), then 7, 2 and 1 day before; you can still report up to 7 days after the due date. When you've reported, open the card and tap <b>Renewed…</b>: Renew suggests the date 90 days later, but go by the date on your receipt. Renew can also read the next date from a photo of the receipt.</p>
+<h2>The timeline</h2>
+<p>The home screen lists your cards by date: <b>Expired</b> first, then <b>Due soon</b> (the first reminder has come, or it expires within 60 days), <b>Later</b>, cards with <b>No date yet</b>, and cards that <b>Never expire</b>. Tap a card to see its dates, reminders and photos.</p>
+<h2>When you've renewed something</h2>
+<p>Open the card and tap <b>Renewed…</b>, then enter the new expiry date. For a card that repeats, Renew suggests the next date. The old date is kept in the card's history. To add a photo of the new paper, tap <b>Edit</b>.</p>
+<h2>Reminders</h2>
+<p>Once a day, at 9:00 unless you change it in <b>Settings</b>, Renew checks your cards. When a reminder day has come for one or more of them, it shows one notification: &quot;Renew: 1 reminder&quot; (or 2, 3…). It never shows a card's name, not even on the lock screen; tap it to open Renew and see what's due. A card reminds you on each of its reminder days and on the day it expires. If your phone was off on a reminder day, the reminder comes the next time the phone is on and the check runs.</p>
+<p>The first time you save a card with reminders, Android may ask whether Renew may show notifications: choose <b>Allow</b>. If you chose otherwise, <b>Settings</b> shows a button to allow them, and <b>Send a test reminder</b> shows what a reminder looks like. The check's time is approximate: Android may run it a little later to save battery.</p>
+<p>Android pauses apps you haven't opened for a few months (&quot;Pause app activity if unused&quot;), and a paused app can't remind you. Renew is an app you may open only now and then, so if that's on for Renew, <b>Settings</b> says so: tap <b>Turn off pausing</b> and switch it off in the page that opens.</p>
+<h2>Add to a calendar</h2>
+<p><b>Add to calendar</b> on a card's page, or <b>Add all cards to a calendar</b> in <b>Settings</b>, makes a calendar file with the expiry dates and an alarm on each reminder day, and opens Android's share menu: choose Proton Calendar or another calendar app. Only names and dates go into it. The calendar's copy doesn't change by itself: after <b>Renewed…</b>, add the card again to update it. Most calendars other than Proton keep their events on Google's or Apple's servers.</p>
+<h2>Settings</h2>
+<p>Open <b>Settings and help</b> (the ⓘ button) → <b>Settings</b> to say whether your papers write dates day first (31/12/2027) or month first (12/31/2027). Renew uses this when reading photos and to show dates.</p>
+<p><b>Backup</b> saves everything (cards, photos, numbers, notes, settings) in one file. To move to another phone, save a backup, copy the file to the new phone, install Renew there and choose <b>Restore from a backup</b>; Renew asks before it replaces the cards on that phone, and checks the whole file first, so a wrong or damaged file changes nothing. With a passphrase, backups are <b>encrypted</b> with it and nothing in them can be read without it. Without a passphrase they are <b>not encrypted</b>: anyone with the file can see your numbers, notes and photos, so keep it somewhere private.</p>
+<p><b>Export the dates</b> saves a spreadsheet file (CSV) with one row per card: its name, whose it is, kind, issue and expiry dates, days left, status, how often it repeats and its reminder days. It never holds document numbers, notes or photos, so it's safe to keep or send.</p>
+<h2>A passphrase (optional)</h2>
+<p><b>Settings → Passphrase → Set a passphrase</b> encrypts your document numbers, notes, photos and backups. Names and dates stay readable on the phone so the reminders keep working, but Renew itself opens only with the passphrase, and locks itself a minute after you leave it (taking a photo, choosing a file or sharing doesn't count). <b>Lock now</b> locks it at once. Anything unsaved in a card's form is lost when Renew locks.</p>
+<p><b>Suggest one</b> gives five random words, which is strong and easy to type. <b>Copy</b> is there for pasting the passphrase into a password manager. It is only on the screen where you set or change the passphrase, never when unlocking, and it only copies when you tap it. What it does and doesn't do:</p>
+<ul><li>While the passphrase is on the clipboard, the app you're using and your keyboard can read it; other apps can't. Android 12 and later show a notice when an app reads the clipboard.</li><li>Renew marks it as sensitive, so Android 13 and later don't show it in the &quot;copied&quot; preview.</li><li>Renew empties the clipboard after a minute, unless you've copied something else in the meantime. On Android 10 and later Renew can't always tell, so something else you copy within that minute may be emptied too: paste the passphrase into your password manager first.</li><li>Some keyboards keep their own clipboard history, and Renew can't empty that. If yours does, delete the passphrase there once it's in your password manager.</li></ul>
+<p>Writing the passphrase on paper and keeping it somewhere safe is the safest of all. Write the passphrase down and keep it somewhere safe: <b>if you forget it, nothing can bring your numbers, notes and photos back</b>, not Renew, not the studio, no one. Backups made with a passphrase need the same passphrase to restore. If you've forgotten it, the unlock screen can only delete everything so you can start again. If fingerprint unlock is on, you can still open Renew with it and see your cards, but you can't change the passphrase or make a backup that opens without the old one.</p>
+<h3>Unlocking with your fingerprint or phone PIN (Android)</h3>
+<p>Typing a long passphrase every time is tiresome, so once you have a passphrase, <b>Settings → Passphrase → Unlock with fingerprint or phone PIN</b> lets Renew open with your fingerprint, or with the PIN, pattern or password you use to unlock your phone. It is off until you turn it on, and turning it on asks for your passphrase once.</p>
+<ul><li><b>The trade-off:</b> anyone who knows your phone's PIN, or can use your finger, can then open Renew. If someone else knows your phone's PIN, leave this off.</li><li><b>Your passphrase stays the master key.</b> It still opens Renew (&quot;Use passphrase instead&quot;, or cancel the fingerprint prompt), backups still need it, and you still need to keep it safe.</li><li>On Android 11 and later you can use your fingerprint or your phone's PIN, pattern or password. On Android 7 to 10 only a fingerprint works, and if the phone has none it isn't offered.</li><li><b>Renew turns it off by itself</b>, and you can turn it on again in Settings, when you restore a backup, use &quot;Delete everything&quot;, or remove the passphrase. Changing the passphrase keeps it on.</li><li><b>Android turns it off</b> when you remove the phone's screen lock (and, on Android 7 to 10, when you add or remove a fingerprint). Renew then says so, asks for your passphrase, and offers to turn it on again. On Android 11 and later a newly added fingerprint opens Renew too: adding one needs the phone's PIN, which opens Renew anyway.</li><li>If Android goes straight to the PIN and never offers your fingerprint, the phone isn't letting apps use it; Settings says so. Look in the phone's fingerprint settings for an option to use it in apps.</li></ul>
+<h2>When something has expired</h2>
+<p>An expired card moves to the top of the home screen under <b>Expired</b> and keeps reminding you: 1, 3 and 7 days after the date, then every week, until you tap <b>Renewed…</b> or delete it. If you're letting it go on purpose (an old membership, a car you sold), open it and tap <b>Not renewing</b>: the reminders stop and the card moves to <b>No longer needed</b> at the bottom, with its history. <b>Needed again</b> undoes it.</p>
+<h2>Privacy</h2>
+<ul><li><b>Nothing leaves your device.</b> Renew can't connect to the internet: the app has no internet permission, and its security policy blocks every connection as well. Nothing is uploaded, and there is no account.</li><li>Everything you add stays in Renew's own storage on your phone. Android's own app backup is switched off for Renew, so use <b>Settings → Backup</b> to keep a copy.</li><li><b>Translation:</b> your cards, names, numbers and notes are marked so that a browser's translate button leaves them alone (translate buttons send the page's text to an online service).</li></ul>
+<h2>Questions</h2>
+<p>Write to hello@anonacondacodelab.com. A description or a screenshot of the app is usually enough; please never send photos of your documents.</p>
+  </article></main>
+  <footer>
+    <nav aria-label="Studio links">
+      <a href="/">All apps</a>
+      <a href="/blog/">Blog</a>
+      <a href="/why/">Why not Google Play?</a>
+      <a href="https://ko-fi.com/anonacondacodelab">Support on Ko-fi</a>
+      <a href="https://github.com/Anonaconda-CodeLab">GitHub</a>
+      <a href="https://mastodon.social/@anonacondacodelab" rel="me">Mastodon</a>
+    </nav>
+    <p>No cookies, no analytics, no tracking, on this page or in the apps.</p>
+    <p class="made">Each app is designed and tested by one person, on real phones. The code is written with Claude, Anthropic’s AI, checked by CodeRabbit, an independent AI code reviewer, and all of it is open on <a href="https://github.com/Anonaconda-CodeLab">GitHub</a>.</p>
+    <p>© 2026 Anonaconda Code Lab. Apps are free software under the GNU GPL v3. Polar and H10 are trademarks of Polar Electro Oy; Garmin, HRM-Dual and HRM-Pro of Garmin Ltd.; Wahoo and TICKR of Wahoo Fitness; Coospo, Magene and Decathlon of their respective owners. These apps are independent and not affiliated with any of them. The site’s font is Instrument Sans, under the <a href="/fonts/OFL-InstrumentSans.txt">SIL Open Font License</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

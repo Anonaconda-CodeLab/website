@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds the app pages, the user-manual pages, sitemap.xml and robots.txt for anonacondacodelab.com.
 // The site itself has no build step: run this after changing a page's content or a manual, then commit the output.
-//   node tools/pages.mjs [still-point/docs/MANUAL.md] [lead-one-ecg/docs/MANUAL.md] [rounds/docs/MANUAL.md] [unmarked/docs/MANUAL.md] [flatbed/docs/MANUAL.md] [redact/docs/MANUAL.md]
-// Each manual path defaults to the app's repository cloned next to this one (../still-point, ../lead-one-ecg, ../rounds, ../unmarked, ../flatbed, ../redact).
+//   node tools/pages.mjs [still-point/docs/MANUAL.md] [lead-one-ecg/docs/MANUAL.md] [rounds/docs/MANUAL.md] [unmarked/docs/MANUAL.md] [flatbed/docs/MANUAL.md] [redact/docs/MANUAL.md] [remark/docs/MANUAL.md] [renew/docs/MANUAL.md]
+// Each manual path defaults to the app's repository cloned next to this one (../still-point, ../lead-one-ecg, ../rounds, ../unmarked, ../flatbed, ../redact, ../remark, ../renew).
 // A manual that can't be found is skipped and its existing page is left as it is.
 // A default (sibling) manual is only used if that folder is a git clone that is up to date with GitHub, so an old
 // copy can't quietly overwrite a newer live manual. Pass a path explicitly to use a file as it is.
@@ -26,7 +26,7 @@ function stale(f) {
   return behind ? `${behind} commit(s) behind GitHub; pull first` : '';
 }
 const pick = (i, name) => { if (arg[i]) return arg[i]; const f = sib(name), why = stale(f); if (why) { console.warn(`skipped ${name} manual: ../${name} is ${why}`); return ''; } return f; };
-const spManual = pick(0, 'still-point'), loManual = pick(1, 'lead-one-ecg'), rdManual = pick(2, 'rounds'), unManual = pick(3, 'unmarked'), fbManual = pick(4, 'flatbed'), rxManual = pick(5, 'redact'), rmManual = pick(6, 'remark');
+const spManual = pick(0, 'still-point'), loManual = pick(1, 'lead-one-ecg'), rdManual = pick(2, 'rounds'), unManual = pick(3, 'unmarked'), fbManual = pick(4, 'flatbed'), rxManual = pick(5, 'redact'), rmManual = pick(6, 'remark'), rnManual = pick(7, 'renew');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const out = (p, s) => { mkdirSync(dirname(join(root, p)), { recursive: true }); writeFileSync(join(root, p), s); };
 
@@ -69,6 +69,8 @@ h3{font-size:18.5px;font-weight:600;margin:0}
 .needlist{margin:10px 0 0;padding-left:20px}
 .needlist li{margin:4px 0}
 .ph{font-size:17px;margin:18px 0 0}
+.inst code{font-size:.84em}
+.inst code.hash{font-size:13.5px;overflow-wrap:anywhere;word-break:break-all}
 details{border-top:1px solid var(--rule);padding:14px 0}
 details:last-of-type{border-bottom:1px solid var(--rule)}
 summary{cursor:pointer;font-weight:600;font-size:17.5px}
@@ -141,7 +143,7 @@ const FOOT = `
 </html>
 `;
 const appLd = a => ({
-  '@context': 'https://schema.org', '@type': 'WebApplication', name: a.name, url: a.appUrl, description: a.desc,
+  '@context': 'https://schema.org', '@type': a.ldType || 'WebApplication', name: a.name, url: a.appUrl, description: a.desc,
   applicationCategory: a.category || 'HealthApplication', operatingSystem: a.os || 'Android (Chrome or Chromium), Windows, macOS, ChromeOS, Linux',
   browserRequirements: a.browserReq || 'Requires Web Bluetooth (Google Chrome or Chromium) and a Polar H10 chest strap',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isAccessibleForFree: true, license: 'https://www.gnu.org/licenses/gpl-3.0.html',
@@ -157,7 +159,7 @@ function appPage(a) {
     <p class="needs">${a.needs}</p>
     ${a.isNew ? `<p class="soon new"><span>New</span>${a.isNew}</p>` : ''}
     ${a.soon ? `<p class="soon"><span>Coming soon</span>${a.soon}</p>` : ''}
-    <div class="links"><a class="open" href="${a.appUrl}">Open ${esc(a.name)}</a>${(a.links || [[a.path + 'manual/', 'User manual']]).map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>
+    <div class="links"><a class="open" href="${a.openUrl || a.appUrl}">${esc(a.openLabel || 'Open ' + a.name)}</a>${(a.links || [[a.path + 'manual/', 'User manual']]).map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>
   </header>
   <main>
     <div class="shots${a.wide ? ' wide' : ''}" role="list" aria-label="Screenshots">
@@ -169,7 +171,7 @@ function appPage(a) {
     </div>
     <h2>What you need</h2>
     <ul class="needlist">${a.need.map(x => `<li>${x}</li>`).join('')}</ul>
-    <h2>What the Android app is allowed to do</h2>
+${a.install ? `    <h2 id="install">Install it</h2>\n    <div class="inst">${a.install}</div>\n` : ''}    <h2>What the Android app is allowed to do</h2>
     ${permsHtml(a)}
     <h2>Questions</h2>
     ${a.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${ans}</p></details>`).join('\n    ')}
@@ -183,7 +185,7 @@ function manualPage(a, mdText) {
   <header class="hero">
     <img class="icon" src="${a.icon}" alt="">
     <h1>${esc(a.name)} user manual</h1>
-    <div class="links"><a class="open" href="${a.appUrl}">Open ${esc(a.name)}</a><a href="${a.path}">About ${esc(a.name)}</a></div>
+    <div class="links"><a class="open" href="${a.openUrl || a.appUrl}">${esc(a.openLabel || 'Open ' + a.name)}</a><a href="${a.path}">About ${esc(a.name)}</a></div>
   </header>
   <main><article class="manual">
 ${body}
@@ -219,6 +221,68 @@ function permsHtml(a) {
     + (P.not ? `<h3 class="ph">Not allowed</h3><p>${P.not}</p>` : '')
     + `<p class="needs">${CHECK_NOTE(esc(a.name))} ${RECEIVER_NOTE}</p>`;
 }
+const RN_V = '1.0.0', RN_SHA = '12c715866e3eac31cbca3902e88d24ce527c1f7d984f341ce37859f812546522';
+const RN_APK = `https://github.com/Anonaconda-CodeLab/renew/releases/download/v${RN_V}/Renew-${RN_V}.apk`;
+const STUDIO_CERT = '4D:6C:EA:58:94:C0:D7:D8:E9:AB:74:BC:3A:1E:9C:A5:47:BD:40:A2:02:B6:70:99:AF:66:5B:29:7F:7A:8F:47';
+const RN = {
+  name: 'Renew', path: '/renew/', appUrl: SITE + '/renew/', icon: '/icons/renew.svg', image: '/social/og-renew.jpg',
+  ldType: 'MobileApplication', category: 'UtilitiesApplication', os: 'Android 7 and newer',
+  browserReq: 'Android app (no web version)',
+  openUrl: '/renew/#install', openLabel: 'Get the Android app',
+  title: 'Renew: passport, visa and licence expiry reminders, kept private on your phone',
+  desc: 'Renew keeps your passport, visa, driving licence, insurance and other renewals in one private place on your phone, reads expiry dates from a photo, and reminds you well ahead. Free, open source, no internet access.',
+  manualDesc: 'adding a card, reading the date from a photo, the timeline, reminders, backups, the passphrase and fingerprint unlock.',
+  lede: 'One private place for the documents you mustn’t let expire: passport, visa or permit, driving licence, ID card, insurance, car tax and other renewals. Take a photo and Renew suggests the expiry date for you to confirm, and your phone reminds you well ahead.',
+  needs: 'Free. An Android app, for Android 7 and newer. No account and no internet access: nothing leaves your phone.',
+  isNew: 'Just released: <b>Renew 1.0</b>, with optional encryption and fingerprint unlock.',
+  links: [['/renew/manual/', 'User manual'], ['https://github.com/Anonaconda-CodeLab/renew', 'Source code']],
+  shots: [
+    ['/screens/renew/1-home.webp', 'Every document by date: expired first, then due soon, then later', 780, 1688],
+    ['/screens/renew/2-read.webp', 'Take a photo: Renew finds the expiry date and marks it for you to check', 780, 1688],
+    ['/screens/renew/3-card.webp', 'Each card shows its dates and reminder days', 780, 1688],
+    ['/screens/renew/4-locked.webp', 'With a passphrase, Renew opens only with it, your fingerprint or your phone’s PIN', 780, 1688]
+  ],
+  features: [
+    ['Reads the date for you', 'Photograph the page and Renew finds the expiry date, on your phone: passports from their machine-readable lines, and labelled dates in English and Thai, Buddhist-era years included. It marks what it found for you to check, and asks when a date could be read two ways.'],
+    ['Reminders well ahead', 'By default 60, 30, 14, 7, 2 and 1 day before, plus 9 months before for passports, as many countries want six months left. One notification, “Renew: 1 reminder”, that never shows a document’s name, not even on the lock screen.'],
+    ['Keeps reminding after it expires', 'An expired card stays at the top and reminds you after 1, 3 and 7 days, then weekly, until you mark it renewed, or “Not renewing” for things you’re letting go.'],
+    ['Encrypted if you want', 'Add a passphrase and your document numbers, notes, photos and backups are encrypted on your phone (AES-256). Names and dates stay readable so reminders keep working. Then unlock with your fingerprint or phone PIN if you like.'],
+    ['Hard to snoop on', 'Renew blocks screenshots, hides its screen in the recent-apps view, and locks a minute after you leave it. Every kept photo carries “RENEW · NOT A VALID COPY” across it, and loses the camera’s hidden data.'],
+    ['Renewals and repeats', 'Tap Renewed… and enter the new date; the old one goes into the card’s history. For things renewed on a schedule, such as road tax, Thailand’s 90-day report or a membership, Renew suggests the next date.'],
+    ['Backups and calendars', 'Save everything in one backup file to move to a new phone, encrypted with your passphrase. Or send the dates to Proton Calendar or another calendar app.'],
+    ['Private by design', 'No account, no server, no analytics. The app has no internet permission, and Android’s own cloud backup is switched off for it.']
+  ],
+  need: ['An Android phone or tablet with Android 7 or newer.', 'There’s no web version: Renew needs Android for its reminders, its fingerprint unlock and its screenshot blocking.'],
+  install: `<ol class="needlist">
+      <li><a href="${RN_APK}"><b>Download Renew ${RN_V}</b></a> (<code translate="no">Renew-${RN_V}.apk</code>, 7.6 MB) from its <a href="https://github.com/Anonaconda-CodeLab/renew/releases/tag/v${RN_V}">release page</a>.</li>
+      <li>Open it. Android asks you to allow your browser or file manager to <b>install unknown apps</b>: allow it for this one install.</li>
+      <li>Open Renew. The first time you save a card with reminders, Android asks whether Renew may show notifications: choose <b>Allow</b>.</li>
+    </ol>
+    <p>Or install it from a computer with our <a href="https://install.anonacondacodelab.com">Installer</a>, which checks it’s the official build first. Updates install over the old version; the free app <a href="https://obtainium.imranr.dev">Obtainium</a> can watch <code translate="no">github.com/Anonaconda-CodeLab/renew</code> for them.</p>
+    <h3 class="ph">Check that it’s the official build</h3>
+    <p>Copies elsewhere are allowed by the licence, so check any APK before you install it. Its SHA-256 checksum must be <code translate="no" class="hash">${RN_SHA}</code> (on a computer: <code translate="no">sha256sum Renew-${RN_V}.apk</code>, or <code translate="no">certutil -hashfile Renew-${RN_V}.apk SHA256</code> on Windows). Every official build is signed with the studio’s key, whose certificate SHA-256 is <code translate="no" class="hash">${STUDIO_CERT}</code>; apps such as AppVerifier show it for an installed app.</p>`,
+  perms: {
+    intro: 'Renew asks for one permission and is granted three more by Android without asking. It has no internet access.',
+    ask: [
+      ['Notifications (Android 13 and newer)', 'To show “Renew: 1 reminder” on a reminder day. Asked the first time you save a card with reminders; Settings says if it’s off.']
+    ],
+    silent: [
+      ['Run at start-up', 'So the daily reminder check is set up again after the phone restarts. Renew runs nothing else at start-up.'],
+      ['Use biometric hardware, and the older “use fingerprint hardware”', 'Only so Renew can ask Android’s own fingerprint prompt to check it’s you, if you turn on fingerprint unlock. Renew never sees your fingerprint: Android only tells it yes or no.']
+    ],
+    not: 'No internet: the app has none, and every release is checked for it. No camera (photos come from your phone’s own camera app), no storage, contacts, location or phone access.'
+  },
+  faq: [
+    ['Is Renew really free?', 'Yes. No subscription, no account and no ads. If you find it useful, you can support it on <a href="https://ko-fi.com/anonacondacodelab">Ko-fi</a>.'],
+    ['Are my documents uploaded anywhere?', 'No. Renew has no internet permission, so it can’t send anything anywhere. Your cards and photos stay in Renew’s own storage on your phone; use Settings → Backup to keep a copy.'],
+    ['Why is there no web version or iPhone app?', 'Renew’s reminders, fingerprint unlock and screenshot blocking need Android. A web page can’t remind you reliably when it’s closed, and we’d rather not offer a weaker version of an app that guards your documents.'],
+    ['What if I forget my passphrase?', 'Then nothing can bring your numbers, notes and photos back: not Renew, not us, no one. That is what makes the encryption real. Write it down and keep it somewhere safe. The passphrase is optional: without one, nothing is encrypted and there is nothing to forget.'],
+    ['Can someone read my documents from a lost phone?', 'With a passphrase set, your numbers, notes and photos are encrypted, and Renew locks itself a minute after you leave it. Without one, anyone who can unlock your phone can open Renew.'],
+    ['Why isn’t it on Google Play?', 'Publishing there means registering with Google and handing over government ID, and Google is extending that check to apps installed from elsewhere. We think you should be able to install software you choose on a phone you own, so we support <a href="https://keepandroidopen.org">Keep Android Open</a> and offer the app directly (<a href="/why/">more on why</a>).'],
+    ['Is the code open?', 'Renew is free software under the GNU GPL v3. The <a href="https://github.com/Anonaconda-CodeLab/renew">source code is on GitHub</a>, and every release is built from it automatically, with a checksum to verify the download.']
+  ],
+  disclaimer: 'Renew is provided as it is, without any warranty. Always check a date Renew read against the paper, and keep track of anything critical in more than one place.'
+};
 const RM = {
   name: 'Remark', path: '/remark/', appUrl: 'https://remark.anonacondacodelab.com', icon: '/icons/remark.svg', image: '/social/og-remark.jpg',
   category: 'MultimediaApplication', os: 'Android app; any modern browser on Android, iPhone, iPad, Windows, macOS, ChromeOS, Linux',
@@ -525,6 +589,7 @@ const LO = {
   disclaimer: 'Lead One ECG is for general wellness and education only and is not a medical device. It cannot diagnose or rule out any condition. If you have chest pain, fainting, severe breathlessness or a racing or very irregular heartbeat, seek medical care immediately.'
 };
 
+out('renew/index.html', appPage(RN));
 out('remark/index.html', appPage(RM));
 out('redact/index.html', appPage(RX));
 out('flatbed/index.html', appPage(FB));
@@ -532,11 +597,11 @@ out('unmarked/index.html', appPage(UN));
 out('rounds/index.html', appPage(RD));
 out('still-point/index.html', appPage(SP));
 out('lead-one/index.html', appPage(LO));
-for (const [a, f, dir] of [[RM, rmManual, 'remark'], [RX, rxManual, 'redact'], [FB, fbManual, 'flatbed'], [UN, unManual, 'unmarked'], [RD, rdManual, 'rounds'], [SP, spManual, 'still-point'], [LO, loManual, 'lead-one']]) {
+for (const [a, f, dir] of [[RN, rnManual, 'renew'], [RM, rmManual, 'remark'], [RX, rxManual, 'redact'], [FB, fbManual, 'flatbed'], [UN, unManual, 'unmarked'], [RD, rdManual, 'rounds'], [SP, spManual, 'still-point'], [LO, loManual, 'lead-one']]) {
   if (f && existsSync(f)) out(dir + '/manual/index.html', manualPage(a, readFileSync(f, 'utf8')));
   else if (f) console.warn(`skipped ${dir}/manual: ${f} not found`);
 }
-const urls = ['/', '/why/', '/blog/', '/blog/how-our-apps-are-made/', '/remark/', '/remark/manual/', '/redact/', '/redact/manual/', '/flatbed/', '/flatbed/manual/', '/unmarked/', '/unmarked/manual/', '/rounds/', '/rounds/manual/', '/still-point/', '/still-point/manual/', '/lead-one/', '/lead-one/manual/'];
+const urls = ['/', '/why/', '/blog/', '/blog/how-our-apps-are-made/', '/renew/', '/renew/manual/', '/remark/', '/remark/manual/', '/redact/', '/redact/manual/', '/flatbed/', '/flatbed/manual/', '/unmarked/', '/unmarked/manual/', '/rounds/', '/rounds/manual/', '/still-point/', '/still-point/manual/', '/lead-one/', '/lead-one/manual/'];
 const today = new Date().toISOString().slice(0, 10);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
