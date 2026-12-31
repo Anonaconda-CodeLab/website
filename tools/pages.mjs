@@ -221,7 +221,7 @@ function permsHtml(a) {
     + (P.not ? `<h3 class="ph">Not allowed</h3><p>${P.not}</p>` : '')
     + `<p class="needs">${CHECK_NOTE(esc(a.name))} ${RECEIVER_NOTE}</p>`;
 }
-const RN_V = '1.0.0', RN_SHA = '12c715866e3eac31cbca3902e88d24ce527c1f7d984f341ce37859f812546522';
+const RN_V = '1.0.1', RN_SHA = '0a35496b28d889f76c122c5a96eb1d613e359a6cee9e5618c8b0d598873dd84f';
 const RN_APK = `https://github.com/Anonaconda-CodeLab/renew/releases/download/v${RN_V}/Renew-${RN_V}.apk`;
 const STUDIO_CERT = '4D:6C:EA:58:94:C0:D7:D8:E9:AB:74:BC:3A:1E:9C:A5:47:BD:40:A2:02:B6:70:99:AF:66:5B:29:7F:7A:8F:47';
 const RN = {
